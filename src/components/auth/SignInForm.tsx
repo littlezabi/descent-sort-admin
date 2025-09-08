@@ -6,6 +6,7 @@ import Input from "../form/input/InputField";
 import Checkbox from "../form/input/Checkbox";
 import Button from "../ui/button/Button";
 import api from "../../lib/axios";
+import axios from "axios";
 
 export default function SignInForm() {
   const [showPassword, setShowPassword] = useState(false);
@@ -40,12 +41,22 @@ export default function SignInForm() {
       localStorage.setItem("token", token);
 
       // if you want to redirect
-    //   window.location.href = "/";
-    } catch (err:any) {
-      setErrorMsg(err.response?.data?.message || "Login failed. Try again.");
-    } finally {
-      setLoading(false);
-    }
+      window.location.href = "/";
+    } catch (err: unknown) {
+  let message = "Login failed. Try again.";
+
+  if (axios.isAxiosError(err)) {
+    // Axios error
+    message = err.response?.data?.message || message;
+  } else if (err instanceof Error) {
+    // Non-Axios error
+    message = err.message;
+  }
+
+  setErrorMsg(message);
+} finally {
+  setLoading(false);
+}
   };
 
   return (

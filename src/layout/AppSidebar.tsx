@@ -14,6 +14,7 @@ import {
   PlugInIcon,
   TableIcon,
   UserCircleIcon,
+  UserIcon,
 } from "../icons";
 import { useSidebar } from "../context/SidebarContext";
 import SidebarWidget from "./SidebarWidget";
@@ -31,6 +32,13 @@ const navItems: NavItem[] = [
     name: "Dashboard",
     subItems: [{ name: "Ecommerce", path: "/", pro: false }],
   },
+
+  {
+    icon: <UserIcon/>,
+    name: "Users",
+    path: "/users",
+  },
+
   {
     icon: <CalenderIcon />,
     name: "Calendar",
