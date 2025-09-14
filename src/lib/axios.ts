@@ -2,7 +2,7 @@ import axios from "axios";
 
 // Create Axios instance
 const api = axios.create({
-  baseURL: "http://localhost:3000/api/admin",
+  baseURL: import.meta.env.VITE_BACKEND_API,
   timeout: 10000, // 10 seconds
   headers: {
     "Content-Type": "application/json",

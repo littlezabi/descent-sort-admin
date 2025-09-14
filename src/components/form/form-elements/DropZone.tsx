@@ -1,11 +1,41 @@
+import { useEffect, useState } from "react";
 import ComponentCard from "../../common/ComponentCard";
 import { useDropzone } from "react-dropzone";
+import api from "../../../lib/axios";
 // import Dropzone from "react-dropzone";
 
-const DropzoneComponent: React.FC = () => {
-  const onDrop = (acceptedFiles: File[]) => {
-    console.log("Files dropped:", acceptedFiles);
-    // Handle file uploads here
+interface DropzoneProps {
+title:string, callback:(url:string) => void, onError?: (error:string) => void, reset?:boolean
+}
+const DropzoneComponent: React.FC<DropzoneProps> = ({ title="Drag and drop your file.", callback = () => {}, onError= () =>{} }, reset=false ) => {
+  const [fileUrl, setFielUrl] = useState<string>('')
+  const [uploadMessage, setUploadMessage] = useState<null | {success: boolean, message: string}>(null)
+  useEffect(() => {
+    console.log('reset: ', reset)
+    if(reset){
+      setFielUrl('')
+      setUploadMessage(null)
+    }
+  }, [reset])
+  const onDrop = async (acceptedFiles: File[]) => {
+    if (acceptedFiles.length === 0) return;
+    const file = acceptedFiles[0];
+
+    const formDataUpload = new FormData();
+    formDataUpload.append("file", file);
+
+    try {
+      const res = await api.post("/uploads", formDataUpload, {
+        headers: { "Content-Type": "multipart/form-data" },
+      });
+      setFielUrl(res.data.url)
+      setUploadMessage({success: true, message: "Profile picture uploaded!"});
+      callback(res.data.url)
+    } catch (err:any) {
+      console.error('upload file error: ', err)
+      onError("File upload failed")
+      setUploadMessage({success: false, message:"File upload failed"});
+    }
   };
 
   const { getRootProps, getInputProps, isDragActive } = useDropzone({
@@ -18,7 +48,7 @@ const DropzoneComponent: React.FC = () => {
     },
   });
   return (
-    <ComponentCard title="Dropzone">
+    <ComponentCard title={title ?? "Drop file"}>
       <div className="transition border border-gray-300 border-dashed cursor-pointer dark:hover:border-brand-500 dark:border-gray-700 rounded-xl hover:border-brand-500">
         <form
           {...getRootProps()}
@@ -56,9 +86,18 @@ const DropzoneComponent: React.FC = () => {
 
             {/* Text Content */}
             <h4 className="mb-3 font-semibold text-gray-800 text-theme-xl dark:text-white/90">
-              {isDragActive ? "Drop Files Here" : "Drag & Drop Files Here"}
+            {uploadMessage?.success ? "Try to upload again" :
+              isDragActive ? "Drop Files Here" : "Drag & Drop Files Here"
+            }
             </h4>
-
+{
+            uploadMessage && uploadMessage?.success ? 
+              <img className="w-40 h-40 rounded-full" src={ fileUrl ? `${import.meta.env.VITE_BACKEND}${fileUrl}` : '' } alt="" />
+          :<div>
+            {uploadMessage?.success == false ? 
+            <span>{uploadMessage?.message}</span>
+            : ""
+            }
             <span className=" text-center mb-5 block w-full max-w-[290px] text-sm text-gray-700 dark:text-gray-400">
               Drag and drop your PNG, JPG, WebP, SVG images here or browse
             </span>
@@ -66,6 +105,8 @@ const DropzoneComponent: React.FC = () => {
             <span className="font-medium underline text-theme-sm text-brand-500">
               Browse File
             </span>
+            </div>
+}
           </div>
         </form>
       </div>

@@ -3,8 +3,13 @@ import DefaultInputs from "../../components/form/form-elements/DefaultInputs";
 import PageMeta from "../../components/common/PageMeta";
 import UsersTable from "./UsersTable";
 import { Modal } from "../../components/ui/modal";
+import { useState } from "react";
+import Button from "../../components/ui/button/Button";
+import { Icon } from '@iconify-icon/react'
+import CreateUserForm from "./UserForm";
 
 export default function UsersElements() {
+  const [modalOpen, setModalOpen] = useState(false)
   return (
     <div>
       <PageMeta
@@ -15,27 +20,34 @@ export default function UsersElements() {
       <div className="">
         <div className="mb-8">
           <Modal
-            isOpen={true}
-            onClose={()=>{}}
+            isOpen={modalOpen}
+            onClose={() => setModalOpen(false)}
             className=''
-            showCloseButton ={true} 
-            isFullscreen = {false}
+            showCloseButton={true}
+            isFullscreen={false}
+            title="Create New User"
           >
-            <h1>hello</h1>falsefalsefalsefalsefalsefalsefalsefalsefalsefalse
-            <h1>hello</h1>falsefalsefalsefalsefalsefalsefalsefalsefalsefalse
-            <h1>hello</h1>falsefalsefalsefalsefalsefalsefalsefalsefalsefalse
-            <h1>hello</h1>falsefalsefalsefalsefalsefalsefalsefalsefalsefalse
-            <h1>hello</h1>falsefalsefalsefalsefalsefalsefalsefalsefalsefalse
-            <h1>hello</h1>falsefalsefalsefalsefalsefalsefalsefalsefalsefalse
-            <h1>hello</h1>falsefalsefalsefalsefalsefalsefalsefalsefalsefalse
+            <CreateUserForm />
           </Modal>
-            <UsersTable/>
+
+          <div className="m-4">
+            <div>
+              <Button
+                variant="outline"
+                onClick={() => setModalOpen(true)}
+                className="font-semibold w-[180px]"
+                endIcon={<Icon icon="uiw:user-add" size={24} />}
+              >
+                Add User
+              </Button>
+            </div>
+          </div>
+          <UsersTable />
         </div>
-          <DefaultInputs />
-          {/* <SelectInputs />
+        {/* <SelectInputs />
           <TextAreaInput />
           <InputStates /> */}
-        </div>
       </div>
+    </div>
   );
 }
