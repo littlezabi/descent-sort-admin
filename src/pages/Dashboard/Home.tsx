@@ -17,7 +17,6 @@ export default function Home() {
 
   if (isLoading) return <div>Loading analytics...</div>;
   if (isError) return <div>Error: {error?.message}</div>;
-  console.log('Fetched analytics data:', analytics);
   return (
     <>
       <PageMeta

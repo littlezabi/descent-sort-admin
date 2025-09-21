@@ -6,8 +6,10 @@ import {
   TableHeader,
   TableRow,
 } from "../../components/ui/table"
-
+const {VITE_BACKEND} = import.meta.env
 import Badge from "../../components/ui/badge/Badge";
+import { useUsers } from "./useUserQuery";
+import { Icon } from "@iconify-icon/react/dist/iconify.mjs";
 
 interface Order {
   id: number;
@@ -25,92 +27,101 @@ interface Order {
 }
 
 // Define the table data using the interface
-const tableData: Order[] = [
-  {
-    id: 1,
-    user: {
-      image: "/images/user/user-17.jpg",
-      name: "Lindsey Curtis",
-      role: "Web Designer",
-    },
-    projectName: "Agency Website",
-    team: {
-      images: [
-        "/images/user/user-22.jpg",
-        "/images/user/user-23.jpg",
-        "/images/user/user-24.jpg",
-      ],
-    },
-    budget: "3.9K",
-    status: "Active",
-  },
-  {
-    id: 2,
-    user: {
-      image: "/images/user/user-18.jpg",
-      name: "Kaiya George",
-      role: "Project Manager",
-    },
-    projectName: "Technology",
-    team: {
-      images: ["/images/user/user-25.jpg", "/images/user/user-26.jpg"],
-    },
-    budget: "24.9K",
-    status: "Pending",
-  },
-  {
-    id: 3,
-    user: {
-      image: "/images/user/user-17.jpg",
-      name: "Zain Geidt",
-      role: "Content Writing",
-    },
-    projectName: "Blog Writing",
-    team: {
-      images: ["/images/user/user-27.jpg"],
-    },
-    budget: "12.7K",
-    status: "Active",
-  },
-  {
-    id: 4,
-    user: {
-      image: "/images/user/user-20.jpg",
-      name: "Abram Schleifer",
-      role: "Digital Marketer",
-    },
-    projectName: "Social Media",
-    team: {
-      images: [
-        "/images/user/user-28.jpg",
-        "/images/user/user-29.jpg",
-        "/images/user/user-30.jpg",
-      ],
-    },
-    budget: "2.8K",
-    status: "Cancel",
-  },
-  {
-    id: 5,
-    user: {
-      image: "/images/user/user-21.jpg",
-      name: "Carla George",
-      role: "Front-end Developer",
-    },
-    projectName: "Website",
-    team: {
-      images: [
-        "/images/user/user-31.jpg",
-        "/images/user/user-32.jpg",
-        "/images/user/user-33.jpg",
-      ],
-    },
-    budget: "4.5K",
-    status: "Active",
-  },
-];
+// const tableData: Order[] = [
+//   {
+//     id: 1,
+//     user: {
+//       image: "/images/user/user-17.jpg",
+//       name: "Lindsey Curtis",
+//       role: "Web Designer",
+//     },
+//     projectName: "Agency Website",
+//     team: {
+//       images: [
+//         "/images/user/user-22.jpg",
+//         "/images/user/user-23.jpg",
+//         "/images/user/user-24.jpg",
+//       ],
+//     },
+//     budget: "3.9K",
+//     status: "Active",
+//   },
+//   {
+//     id: 2,
+//     user: {
+//       image: "/images/user/user-18.jpg",
+//       name: "Kaiya George",
+//       role: "Project Manager",
+//     },
+//     projectName: "Technology",
+//     team: {
+//       images: ["/images/user/user-25.jpg", "/images/user/user-26.jpg"],
+//     },
+//     budget: "24.9K",
+//     status: "Pending",
+//   },
+//   {
+//     id: 3,
+//     user: {
+//       image: "/images/user/user-17.jpg",
+//       name: "Zain Geidt",
+//       role: "Content Writing",
+//     },
+//     projectName: "Blog Writing",
+//     team: {
+//       images: ["/images/user/user-27.jpg"],
+//     },
+//     budget: "12.7K",
+//     status: "Active",
+//   },
+//   {
+//     id: 4,
+//     user: {
+//       image: "/images/user/user-20.jpg",
+//       name: "Abram Schleifer",
+//       role: "Digital Marketer",
+//     },
+//     projectName: "Social Media",
+//     team: {
+//       images: [
+//         "/images/user/user-28.jpg",
+//         "/images/user/user-29.jpg",
+//         "/images/user/user-30.jpg",
+//       ],
+//     },
+//     budget: "2.8K",
+//     status: "Cancel",
+//   },
+//   {
+//     id: 5,
+//     user: {
+//       image: "/images/user/user-21.jpg",
+//       name: "Carla George",
+//       role: "Front-end Developer",
+//     },
+//     projectName: "Website",
+//     team: {
+//       images: [
+//         "/images/user/user-31.jpg",
+//         "/images/user/user-32.jpg",
+//         "/images/user/user-33.jpg",
+//       ],
+//     },
+//     budget: "4.5K",
+//     status: "Active",
+//   },
+// ];
 
 export default function UsersTable() {
+  const {
+    data: userList,
+    isLoading,
+    isError,
+    error,
+  } = useUsers();  
+
+  if (isLoading) return <div>Loading analytics...</div>;
+  if (isError) return <div>Error: {error?.message}</div>;
   return (
     <div className="overflow-hidden rounded-xl border border-gray-200 bg-white dark:border-white/[0.05] dark:bg-white/[0.03]">
       <div className="max-w-full overflow-x-auto">
@@ -128,13 +139,13 @@ export default function UsersTable() {
                 isHeader
                 className="px-5 py-3 font-medium text-gray-500 text-start text-theme-xs dark:text-gray-400"
               >
-                Project Name
+                Email
               </TableCell>
               <TableCell
                 isHeader
                 className="px-5 py-3 font-medium text-gray-500 text-start text-theme-xs dark:text-gray-400"
               >
-                Team
+                Phone 
               </TableCell>
               <TableCell
                 isHeader
@@ -146,75 +157,128 @@ export default function UsersTable() {
                 isHeader
                 className="px-5 py-3 font-medium text-gray-500 text-start text-theme-xs dark:text-gray-400"
               >
-                Budget
+                Country
+              </TableCell>
+              <TableCell
+                isHeader
+                className="px-5 py-3 font-medium text-gray-500 text-start text-theme-xs dark:text-gray-400"
+              >
+                City
+              </TableCell>
+              <TableCell
+                isHeader
+                className="px-5 py-3 font-medium text-gray-500 text-start text-theme-xs dark:text-gray-400"
+              >
+                Address
+              </TableCell>
+
+              <TableCell
+                isHeader
+                className="px-5 py-3 font-medium text-gray-500 text-start text-theme-xs dark:text-gray-400"
+              >
+                Zip
+              </TableCell>
+              <TableCell
+                isHeader
+                className="px-5 py-3 font-medium text-gray-500 text-start text-theme-xs dark:text-gray-400"
+              >
+                Profile Completion
+              </TableCell>
+              <TableCell
+                isHeader
+                className="px-5 py-3 font-medium text-gray-500 text-start text-theme-xs dark:text-gray-400"
+              >
+                Auth Provider
+              </TableCell>
+              <TableCell
+                isHeader
+                className="px-5 py-3 font-medium text-gray-500 text-start text-theme-xs dark:text-gray-400"
+              >
+                Created At
               </TableCell>
             </TableRow>
           </TableHeader>
 
           {/* Table Body */}
           <TableBody className="divide-y divide-gray-100 dark:divide-white/[0.05]">
-            {tableData.map((order) => (
-              <TableRow key={order.id}>
+            {userList?.users?.data?.map((user:any) => { 
+              return <TableRow key={user.id}>
                 <TableCell className="px-5 py-4 sm:px-6 text-start">
                   <div className="flex items-center gap-3">
                     <div className="w-10 h-10 overflow-hidden rounded-full">
+                      {
+                        user?.profile ? 
                       <img
                         width={40}
                         height={40}
-                        src={order.user.image}
-                        alt={order.user.name}
+                        src={`${VITE_BACKEND}${user?.profile}`}
+                        alt={user?.username}
                       />
+                      : 
+                      <Icon icon="ant-design:user-outlined"
+                        width={35}
+                        height={35}
+                        className= "text-gray-800 text-theme-sm dark:text-white/90"
+                       />
+                      }
                     </div>
                     <div>
                       <span className="block font-medium text-gray-800 text-theme-sm dark:text-white/90">
-                        {order.user.name}
+                        {user?.fullname}
                       </span>
                       <span className="block text-gray-500 text-theme-xs dark:text-gray-400">
-                        {order.user.role}
+                        @{user?.username}
                       </span>
                     </div>
                   </div>
                 </TableCell>
                 <TableCell className="px-4 py-3 text-gray-500 text-start text-theme-sm dark:text-gray-400">
-                  {order.projectName}
+                  {user?.email}
                 </TableCell>
+
                 <TableCell className="px-4 py-3 text-gray-500 text-start text-theme-sm dark:text-gray-400">
-                  <div className="flex -space-x-2">
-                    {order.team.images.map((teamImage, index) => (
-                      <div
-                        key={index}
-                        className="w-6 h-6 overflow-hidden border-2 border-white rounded-full dark:border-gray-900"
-                      >
-                        <img
-                          width={24}
-                          height={24}
-                          src={teamImage}
-                          alt={`Team member ${index + 1}`}
-                          className="w-full size-6"
-                        />
-                      </div>
-                    ))}
-                  </div>
+                  {user?.phone}
                 </TableCell>
-                <TableCell className="px-4 py-3 text-gray-500 text-start text-theme-sm dark:text-gray-400">
+
+                 <TableCell className="px-4 py-3 text-gray-500 text-start text-theme-sm dark:text-gray-400"> 
                   <Badge
                     size="sm"
                     color={
-                      order.status === "Active"
+                      user.status === "ACTIVE"
                         ? "success"
-                        : order.status === "Pending"
+                        : user.status === "PENDING"
                         ? "warning"
                         : "error"
                     }
                   >
-                    {order.status}
+                 {user?.status ?? "Pending"}
                   </Badge>
                 </TableCell>
-                <TableCell className="px-4 py-3 text-gray-500 text-theme-sm dark:text-gray-400">
-                  {order.budget}
+                <TableCell className="px-4 py-3 text-gray-500 text-start text-theme-sm dark:text-gray-400">
+                  {user?.country}
                 </TableCell>
-              </TableRow>
-            ))}
+
+                <TableCell className="px-4 py-3 text-gray-500 text-start text-theme-sm dark:text-gray-400">
+                  {user?.city}
+                </TableCell>
+
+                <TableCell className="px-4 py-3 text-gray-500 text-start text-theme-sm dark:text-gray-400">
+                  {user?.address}
+                </TableCell>
+                <TableCell className="px-4 py-3 text-gray-500 text-start text-theme-sm dark:text-gray-400">
+                  {user?.zip}
+                </TableCell>
+                <TableCell className="px-4 py-3 text-gray-500 text-start text-theme-sm dark:text-gray-400">
+                  {user?.profileCompletion}
+                </TableCell>
+                <TableCell className="px-4 py-3 text-gray-500 text-start text-theme-sm dark:text-gray-400">
+                  {user?.authProvider}
+                </TableCell>
+                <TableCell className="px-4 py-3 text-gray-500 text-start text-theme-sm dark:text-gray-400">
+                  {user?.createdAt}
+                </TableCell>
+               </TableRow>
+              })}
           </TableBody>
         </Table>
       </div>
