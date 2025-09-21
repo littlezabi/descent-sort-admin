@@ -4,6 +4,7 @@ import {
   BoxIconLine,
   GroupIcon,
 } from "../../icons";
+import CountUp from "../counters/numberCounter";
 import Badge from "../ui/badge/Badge";
 
 export default function EcommerceMetrics({analytics}: {analytics: any}) {
@@ -22,7 +23,15 @@ export default function EcommerceMetrics({analytics}: {analytics: any}) {
               Customers
             </span>
             <h4 className="mt-2 font-bold text-gray-800 text-title-sm dark:text-white/90">
-            {analytics?.users ?? 0}
+            <CountUp
+              from={0}
+              to={analytics?.users ?? 0}
+              delay={0.5}
+              separator=","
+              direction="up"
+              duration={1}
+              className="count-up-text"
+            />
             </h4>
           </div>
           <Badge color="success">
@@ -44,8 +53,15 @@ export default function EcommerceMetrics({analytics}: {analytics: any}) {
               Orders
             </span>
             <h4 className="mt-2 font-bold text-gray-800 text-title-sm dark:text-white/90">
-            {}
-            {analytics?.visitors?.total ?? 0}
+            <CountUp
+              from={0}
+              to={analytics?.visitors?.total ?? 0}
+              separator=","
+              delay={1}
+              direction="up"
+              duration={1}
+              className="count-up-text"
+            />
               {/* 5,359 */}
             </h4>
           </div>
